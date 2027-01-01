@@ -76,6 +76,8 @@
         <select id="statusFilter" aria-label="Фильтр по статусу">
           <option value="all">Все книги</option><option value="reading">Читаю сейчас</option><option value="want">Хочу прочитать</option><option value="finished">Прочитано</option><option value="paused">Отложено</option><option value="abandoned">Брошено</option>
         </select>
+        <select id="tagFilter" aria-label="Фильтр по тегу"><option value="all">Все теги</option></select>
+        <select id="collectionFilter" aria-label="Фильтр по подборке"><option value="all">Все подборки</option></select>
         <select id="sortSelect" aria-label="Сортировка"><option value="updated">Недавно изменённые</option><option value="title">По названию</option><option value="rating">По оценке</option><option value="series">По книжной серии</option></select>
       </div>
       <div id="bookGrid" class="book-grid"></div>
@@ -105,7 +107,19 @@
         <label>Всего страниц<input id="bookTotal" type="number" min="1" max="100000" placeholder="120"></label>
         <label>Текущая страница<input id="bookCurrent" type="number" min="0" max="100000" value="0"></label>
         <label>Статус<select id="bookStatus"><option value="want">Хочу прочитать</option><option value="reading">Читаю сейчас</option><option value="finished">Прочитано</option><option value="paused">Отложено</option><option value="abandoned">Брошено</option></select></label>
-        <label>Оценка (1–10)<input id="bookRating" type="number" min="1" max="10" step="1" placeholder="Пока без оценки"></label>
+        <label>Общая оценка (1–10)<input id="bookRating" type="number" min="1" max="10" step="1" placeholder="Пока без оценки"></label>
+        <div class="wide rating-breakdown-form">
+          <h3>Подробная оценка <span class="optional-label">(необязательно, от 1 до 10)</span></h3>
+          <div class="rating-input-grid">
+            <label>Сюжет<input id="ratingPlot" type="number" min="1" max="10" placeholder="—"></label>
+            <label>Персонажи<input id="ratingCharacters" type="number" min="1" max="10" placeholder="—"></label>
+            <label>Атмосфера<input id="ratingAtmosphere" type="number" min="1" max="10" placeholder="—"></label>
+            <label>Стиль автора<input id="ratingStyle" type="number" min="1" max="10" placeholder="—"></label>
+            <label>Эмоции<input id="ratingEmotion" type="number" min="1" max="10" placeholder="—"></label>
+          </div>
+        </div>
+        <label class="wide">Мои теги <span class="optional-label">(через запятую)</span><input id="bookTags" maxlength="400" placeholder="любимое, фэнтези, перечитать"></label>
+        <label class="wide">Подборки <span class="optional-label">(через запятую)</span><input id="bookCollections" maxlength="400" placeholder="Книги на отпуск, Лучшее за год"></label>
         <label class="wide">Тип книги<select id="bookType"><option value="standalone">Самостоятельная книга</option><option value="series">Входит в серию</option></select></label>
         <div id="seriesFields" class="wide series-fields" hidden>
           <label>Название серии<input id="bookSeriesTitle" maxlength="160" placeholder="Например, Гарри Поттер"></label>
