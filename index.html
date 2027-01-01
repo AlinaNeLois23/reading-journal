@@ -16,6 +16,7 @@
       <div><div class="brand-title">Читательский дневник</div><div class="brand-subtitle">твоя личная история чтения</div></div>
     </div>
     <div class="top-actions">
+      <button class="quiet-button" id="einkToggle" type="button" aria-pressed="false">Режим E-Ink</button>
       <button class="quiet-button" id="exportBtn" type="button">Экспорт</button>
       <label class="quiet-button file-label">Импорт<input id="importInput" type="file" accept="application/json"></label>
       <button class="primary-button" id="addBookBtn" type="button">＋ Добавить книгу</button>
@@ -32,6 +33,11 @@
         <p class="welcome-copy">Собирай библиотеку, отмечай страницы и сохраняй впечатления.</p>
       </div>
       <div class="welcome-note"><span class="note-icon">✦</span><span>«Чтение — это разговор<br>с мудрейшими людьми»</span></div>
+    </section>
+
+    <section class="currently-reading-panel" id="currentlyReadingSection" aria-label="Сейчас читаю">
+      <div class="current-heading"><div><p class="eyebrow">ТВОЯ ТЕКУЩАЯ КНИГА</p><h2>Сейчас читаю</h2></div><span class="current-count" id="currentReadingCount"></span></div>
+      <div id="currentlyReadingList" class="currently-reading-list"><p class="muted">Здесь появятся книги, которые ты сейчас читаешь.</p></div>
     </section>
 
     <section class="stats-grid" aria-label="Статистика">
@@ -54,7 +60,7 @@
         <select id="statusFilter" aria-label="Фильтр по статусу">
           <option value="all">Все книги</option><option value="reading">Читаю сейчас</option><option value="want">Хочу прочитать</option><option value="finished">Прочитано</option><option value="paused">Отложено</option><option value="abandoned">Брошено</option>
         </select>
-        <select id="sortSelect" aria-label="Сортировка"><option value="updated">Недавно изменённые</option><option value="title">По названию</option><option value="rating">По оценке</option></select>
+        <select id="sortSelect" aria-label="Сортировка"><option value="updated">Недавно изменённые</option><option value="title">По названию</option><option value="rating">По оценке</option><option value="series">По книжной серии</option></select>
       </div>
       <div id="bookGrid" class="book-grid"></div>
       <div id="emptyState" class="empty-state"><div class="empty-illustration">⌑</div><h3>Твоя библиотека ждёт первую книгу</h3><p>Добавь книгу вручную — и начни вести свою читательскую историю.</p><button class="primary-button" id="emptyAddBtn" type="button">Добавить первую книгу</button></div>
@@ -72,6 +78,11 @@
       <div class="dialog-head"><div><p class="eyebrow">КАРТОЧКА КНИГИ</p><h2 id="dialogTitle">Новая книга</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Закрыть">×</button></div>
       <input type="hidden" id="bookId">
       <div class="form-grid">
+        <div class="wide import-book-box">
+          <label class="import-book-label" for="bookFile">Заполнить карточку из файла книги</label>
+          <input id="bookFile" type="file" accept=".epub,.fb2,.pdf,application/epub+zip,application/pdf,text/xml,application/x-fictionbook+xml">
+          <p class="import-book-help" id="bookFileStatus">EPUB и FB2: название, автор, серия и обложка (если встроена). PDF: название, автор и число страниц, если они доступны в файле. Сам файл книги в дневнике не хранится.</p>
+        </div>
         <label class="wide">Название книги *<input id="bookTitle" required maxlength="160" placeholder="Например, Маленький принц"></label>
         <label>Автор<input id="bookAuthor" maxlength="120" placeholder="Антуан де Сент-Экзюпери"></label>
         <label>Жанр / тег<input id="bookGenre" maxlength="60" placeholder="Классика, фантастика…"></label>
@@ -86,7 +97,7 @@
         </div>
         <label>Дата начала чтения<input id="bookStartDate" type="date"></label>
         <label>Дата завершения чтения<input id="bookFinishDate" type="date"></label>
-        <label class="wide">Обложка — ссылка на изображение<input id="bookCover" type="url" placeholder="https://…"></label>
+        <label class="wide">Обложка — ссылка на изображение<input id="bookCover" type="text" placeholder="https://…"></label>
         <label class="wide">Заметки<textarea id="bookNotes" rows="3" placeholder="Мысли по ходу чтения, наблюдения, вопросы…"></textarea></label>
         <label class="wide">Отзыв / впечатления<textarea id="bookReview" rows="3" placeholder="Что тебе запомнилось?"></textarea></label>
         <label class="wide">Любимые цитаты<textarea id="bookQuotes" rows="2" placeholder="Запиши цитату и номер страницы…"></textarea></label>
