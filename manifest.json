@@ -1,0 +1,11 @@
+{
+  "name": "Мой читательский дневник",
+  "short_name": "Читательский дневник",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e8",
+  "theme_color": "#f6f1e8",
+  "description": "Личный дневник чтения с локальным хранением данных",
+  "icons": []
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="description" content="Личный читательский дневник">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Мой читательский дневник</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span><div><h1>Мой читательский дневник</h1><p>Книги, мысли и маленькие открытия</p></div></div>
+    <button id="addBookBtn" class="primary">＋ Добавить книгу</button>
+  </header>
+  <main>
+    <section class="welcome panel">
+      <div><p class="eyebrow">ТВОЯ КНИЖНАЯ ПОЛКА</p><h2>Каждая прочитанная страница — маленькое достижение.</h2><p class="muted">Сохраняй прогресс, оценки и впечатления от книг.</p></div>
+      <div class="goal"><label for="yearGoal">Цель на год</label><div class="goal-line"><input id="yearGoal" type="number" min="1" max="999" value="24"><span>книги</span></div><p id="goalProgress" class="muted">0 из 24 прочитано</p></div>
+    </section>
+    <section class="stats" id="stats">
+      <article class="stat"><span>Прочитано</span><strong id="readCount">0</strong><small>книг</small></article>
+      <article class="stat"><span>Прочитано страниц</span><strong id="pageCount">0</strong><small>страниц</small></article>
+      <article class="stat"><span>Сейчас читаю</span><strong id="readingCount">0</strong><small>книг</small></article>
+      <article class="stat"><span>Средняя оценка</span><strong id="averageRating">—</strong><small>из 10</small></article>
+    </section>
+    <section class="library-head"><div><p class="eyebrow">МОЯ КОЛЛЕКЦИЯ</p><h2>Мои книги</h2></div><div class="tools"><input id="search" type="search" placeholder="Поиск по названию или автору"><select id="filter"><option value="all">Все статусы</option><option>Хочу прочитать</option><option>Читаю сейчас</option><option>Прочитано</option><option>Отложено</option><option>Брошено</option></select><select id="sort"><option value="updated">Сначала недавно изменённые</option><option value="title">По названию</option><option value="rating">По оценке</option></select></div></section>
+    <section id="bookList" class="book-grid"></section>
+    <section id="emptyState" class="empty panel"><div class="empty-icon">📚</div><h3>Твоя полка пока пуста</h3><p class="muted">Добавь первую книгу — и начнём вести дневник.</p><button class="primary" id="emptyAddBtn">Добавить первую книгу</button></section>
+    <section class="backup panel"><div><h3>Резервная копия</h3><p class="muted">Сохрани книги в файл или восстанови их из ранее сохранённой копии.</p></div><div class="backup-actions"><button id="exportBtn" class="secondary">Экспортировать данные</button><label class="secondary file-label">Импортировать данные<input id="importFile" type="file" accept="application/json"></label></div></section>
+  </main>
+  <dialog id="bookDialog">
+    <form id="bookForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">КНИЖНАЯ КАРТОЧКА</p><h2 id="dialogTitle">Новая книга</h2></div><button type="button" class="icon-btn" id="closeDialog" aria-label="Закрыть">✕</button></div>
+      <input type="hidden" id="bookId">
+      <label>Название книги<input id="title" required maxlength="160" placeholder="Например, Маленький принц"></label>
+      <label>Автор<input id="author" maxlength="120" placeholder="Имя автора"></label>
+      <div class="two-col"><label>Жанр<input id="genre" maxlength="80" placeholder="Роман, фантастика…"></label><label>Статус<select id="status"><option>Хочу прочитать</option><option>Читаю сейчас</option><option>Прочитано</option><option>Отложено</option><option>Брошено</option></select></label></div>
+      <div class="two-col"><label>Всего страниц<input id="totalPages" type="number" min="0" value="0"></label><label>Текущая страница<input id="currentPage" type="number" min="0" value="0"></label></div>
+      <label>Ссылка на обложку (необязательно)<input id="cover" type="url" placeholder="https://…"></label>
+      <label>Оценка от 1 до 10<input id="rating" type="number" min="1" max="10" placeholder="Например, 9"></label>
+      <label>Мои впечатления<textarea id="review" rows="3" placeholder="Что запомнилось?"></textarea></label>
+      <label>Цитаты<textarea id="quotes" rows="2" placeholder="Любимые строки или мысли"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelBtn">Отмена</button><button type="submit" class="primary">Сохранить книгу</button></div>
+    </form>
+  </dialog>
+  <footer><span>Твой дневник хранится в этом браузере.</span><span>Сделано с любовью к чтению ♡</span></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
