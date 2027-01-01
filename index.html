@@ -96,6 +96,16 @@
       <div class="dialog-head"><div><p class="eyebrow">КАРТОЧКА КНИГИ</p><h2 id="dialogTitle">Новая книга</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Закрыть">×</button></div>
       <input type="hidden" id="bookId">
       <div class="form-grid">
+        <div class="wide catalog-search-box">
+          <strong>Найти книгу в онлайн-каталоге</strong>
+          <p class="import-book-help">Поиск работает при подключении к интернету. Выбери подходящее издание — доступные сведения заполнятся в карточке.</p>
+          <div class="catalog-search-row">
+            <input id="catalogQuery" type="search" placeholder="Название книги или автор" aria-label="Название книги или автор">
+            <button type="button" class="quiet-button" id="catalogSearchBtn">Найти</button>
+          </div>
+          <p class="import-book-help" id="catalogSearchStatus" role="status" aria-live="polite"></p>
+          <div id="catalogResults" class="catalog-results" aria-live="polite"></div>
+        </div>
         <div class="wide import-book-box">
           <label class="import-book-label" for="bookFile">Заполнить карточку из файла книги</label>
           <input id="bookFile" type="file" accept=".epub,.fb2,.pdf,application/epub+zip,application/pdf,text/xml,application/x-fictionbook+xml">
@@ -103,6 +113,8 @@
         </div>
         <label class="wide">Название книги *<input id="bookTitle" required maxlength="160" placeholder="Например, Маленький принц"></label>
         <label>Автор<input id="bookAuthor" maxlength="120" placeholder="Антуан де Сент-Экзюпери"></label>
+        <label>Год издания<input id="bookYear" type="text" inputmode="numeric" maxlength="12" placeholder="Например, 2020"></label>
+        <label>ISBN<input id="bookISBN" maxlength="24" placeholder="978…"></label>
         <label>Жанр / тег<input id="bookGenre" maxlength="60" placeholder="Классика, фантастика…"></label>
         <label>Всего страниц<input id="bookTotal" type="number" min="1" max="100000" placeholder="120"></label>
         <label>Текущая страница<input id="bookCurrent" type="number" min="0" max="100000" value="0"></label>
@@ -123,11 +135,12 @@
         <label class="wide">Тип книги<select id="bookType"><option value="standalone">Самостоятельная книга</option><option value="series">Входит в серию</option></select></label>
         <div id="seriesFields" class="wide series-fields" hidden>
           <label>Название серии<input id="bookSeriesTitle" maxlength="160" placeholder="Например, Гарри Поттер"></label>
-          <label>Номер книги в серии <span class="optional-label">(необязательно)</span><input id="bookSeriesNumber" type="number" min="0" max="999" step="1" placeholder="Например, 1"></label>
+          <label>Номер книги в серии <span class="optional-label">(необязательно)</span><input id="bookSeriesNumber" type="text" inputmode="decimal" maxlength="12" pattern="[0-9]+([.,][0-9]+)?" placeholder="Например, 1 или 1.5"></label>
         </div>
         <label>Дата начала чтения<input id="bookStartDate" type="date"></label>
         <label>Дата завершения чтения<input id="bookFinishDate" type="date"></label>
         <label class="wide">Обложка — ссылка на изображение<input id="bookCover" type="text" placeholder="https://…"></label>
+        <label class="wide">Описание книги<textarea id="bookDescription" rows="3" placeholder="Описание из каталога (можно отредактировать)…"></textarea></label>
         <label class="wide">Заметки<textarea id="bookNotes" rows="3" placeholder="Мысли по ходу чтения, наблюдения, вопросы…"></textarea></label>
         <label class="wide">Отзыв / впечатления<textarea id="bookReview" rows="3" placeholder="Что тебе запомнилось?"></textarea></label>
         <label class="wide">Любимые цитаты<textarea id="bookQuotes" rows="2" placeholder="Запиши цитату и номер страницы…"></textarea></label>
