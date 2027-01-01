@@ -53,6 +53,22 @@
       <div class="goal-progress"><div class="goal-track"><div id="goalFill"></div></div><strong id="goalPercent">0%</strong></div>
     </section>
 
+
+    <section class="calendar-panel" id="readingCalendar" aria-label="Календарь чтения">
+      <div class="section-heading calendar-heading"><div><p class="eyebrow">ТВОЯ ЧИТАТЕЛЬСКАЯ ИСТОРИЯ</p><h2>Календарь чтения</h2><p class="muted calendar-intro">Каждый отмеченный день — ещё одна маленькая победа.</p></div>
+        <div class="calendar-stats"><div><strong id="historyPagesTotal">0</strong><span>страниц</span></div><div><strong id="historyActiveDays">0</strong><span>дней с чтением</span></div><div><strong id="historyStreak">0</strong><span>дней подряд</span></div></div>
+      </div>
+      <div class="calendar-layout">
+        <div class="calendar-month-card">
+          <div class="calendar-month-nav"><button type="button" class="quiet-button calendar-nav" id="calendarPrev" aria-label="Предыдущий месяц">‹</button><h3 id="calendarMonthTitle">Месяц год</h3><button type="button" class="quiet-button calendar-nav" id="calendarNext" aria-label="Следующий месяц">›</button></div>
+          <div class="calendar-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+          <div class="calendar-days" id="calendarDays" role="group" aria-label="Дни месяца"></div>
+          <p class="calendar-legend"><span></span> День, когда ты читала</p>
+        </div>
+        <aside class="calendar-day-card"><p class="eyebrow">ИСТОРИЯ ЗА ДЕНЬ</p><h3 id="selectedDayTitle">Сегодня</h3><strong class="day-total" id="selectedDayTotal">0 страниц</strong><div id="selectedDayBooks" class="selected-day-books"><p class="muted">Пока нет записей. Когда обновишь страницу книги, дневник сохранит прочитанное.</p></div></aside>
+      </div>
+    </section>
+
     <section class="library-section">
       <div class="section-heading"><div><p class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</p><h2>Моя библиотека</h2></div><span class="book-count" id="bookCount">0 книг</span></div>
       <div class="toolbar">
